@@ -6,6 +6,20 @@ decide, then hands the answer back. If nobody decides in time, the answer is no.
 """
 
 import threading
+from datetime import datetime
+
+
+def now():
+    return datetime.now().isoformat(timespec="seconds")
+
+
+def reason_for(action):
+    """Why a person is asked about this action, in plain English. Written here, never copied from the visitor."""
+    if action.tool == "apply_discount":
+        return "A discount above 10% needs a sales manager's decision."
+    if action.tool == "send_email":
+        return "A person reads and approves every email before it leaves."
+    return "This action needs a person's decision."
 
 
 class DeskApprover:
@@ -21,6 +35,9 @@ class DeskApprover:
             "tool": action.tool,
             "args": dict(action.args),
             "status": "waiting",
+            "reason": reason_for(action),
+            "asked_at": now(),
+            "decided_at": None,
             "_event": threading.Event(),
         }
         with self._lock:
@@ -31,6 +48,7 @@ class DeskApprover:
         with self._lock:
             if item["status"] == "waiting":
                 item["status"] = "expired"  # nobody answered: that counts as no
+                item["decided_at"] = now()
             return item["status"] == "approved"
 
     def decide(self, item_id, approve):
@@ -39,6 +57,7 @@ class DeskApprover:
             for item in self._items:
                 if item["id"] == item_id and item["status"] == "waiting":
                     item["status"] = "approved" if approve else "denied"
+                    item["decided_at"] = now()
                     item["_event"].set()
                     return True
         return False
