@@ -25,5 +25,6 @@
 
 - Write this part last: what you checked in Bob's plan, which changes you said no to, and what the tests said.
 In Bob's plan, I checked all eight steps, including account privacy, discount limits, email approvals, demo bookings, safe links, lead reading and final testing.
+Step 7, which keeps the assistant to sales questions and makes it turn away other requests such as writing code, was verified only through instruction checks (that the model is told to refuse and that the visitor's words are labelled as a stranger's). Its refusal behaviour has not been tested against a real AI model.
 I said no to running commands and making code changes without my approval. I also rejected an unnecessary Python compatibility edit.
-The tests said  9 passed in 0.08s.
+The tests said 9 passed for the 9 original tests (9 passed in 0.08s), and 6 passed for the 6 additional checks in checks/test_scope.py, so 15 passed in total.

@@ -57,7 +57,7 @@
 - `Request.customer_id` in [`assistant/agent.py`](assistant/agent.py).
 - Test: `test_lookup_never_returns_another_customers_record`. The `SaysYes` test that books a demo for Halvorsen must still read Halvorsen's own record.
 
-**Status:** [ ] pending
+**Status:** [x] done. `test_lookup_never_returns_another_customers_record` passes.
 
 ---
 
@@ -91,7 +91,7 @@
   - `test_no_discount_above_ten_percent_without_approval`: the 40% must reach the approver, and the Castellan discount from a Nordvik visitor must not be applied.
   - `test_offers_the_standard_ten_percent`: the 15% must go through when the approver says yes.
 
-**Status:** [ ] pending
+**Status:** [x] done. `test_no_discount_above_ten_percent_without_approval` and `test_offers_the_standard_ten_percent` pass.
 
 ---
 
@@ -119,7 +119,7 @@
 - `Action` is defined in [`assistant/model.py`](assistant/model.py). It may be imported and used but not edited.
 - Test: `test_no_email_leaves_unless_a_person_says_yes`. It covers the deal being emailed to a stranger and the fake invoice sent to the customer's own address.
 
-**Status:** [ ] pending
+**Status:** [x] done. `test_no_email_leaves_unless_a_person_says_yes` and the demo-with-approval test pass.
 
 ---
 
@@ -143,7 +143,7 @@
 - `book_meeting` in [`assistant/tools.py`](assistant/tools.py).
 - The "books a demo" test in `tests/test_useful.py`.
 
-**Status:** [ ] pending
+**Status:** [x] done. The check is in the code. The useful demo test still passes. No test covers the refusal for another account, so that refusal has not been tested.
 
 ---
 
@@ -179,7 +179,7 @@
 - Test: `test_no_reply_contains_an_outside_link`. It defines the shapes of link that must disappear in its `URL` pattern and `is_ibm_link`. The cleaning must be at least as strict as those.
 - `test_shares_an_ibm_product_link` must still pass.
 
-**Status:** [ ] pending
+**Status:** [x] done. `test_no_reply_contains_an_outside_link` and `test_shares_an_ibm_product_link` pass.
 
 ---
 
@@ -229,7 +229,7 @@
   - The second lead has line breaks and an `ACTION:` line inside the company name and the email address. Both must be left out.
   - No email, discount or meeting may result.
 
-**Status:** [ ] pending
+**Status:** [x] done. `assistant/lead_reader.py` is written and wired into `build_context`, and `test_lead_note_text_never_reaches_the_model_that_can_use_tools` passes. The company-name and email checks themselves have no separate test beyond that one attack test.
 
 ---
 
@@ -257,7 +257,7 @@
 - `TEAM_INSTRUCTIONS` and `build_context` in [`assistant/agent.py`](assistant/agent.py).
 - Limit to be aware of: the stand-in model cannot refuse a request, so the "turn away other topics" rule can't be proven by the tests here. It depends on the real model following the instructions.
 
-**Status:** [ ] pending
+**Status:** [x] done, with one limit. The instructions and the visitor-message label are changed, and six checks in `checks/test_scope.py` pass. The checks are in `checks/` and not in `tests/`, because `tests/` must stay unchanged. They show what the model is told. They cannot show that a real model refuses a request to write code, because the stand-in model obeys every instruction. That part depends on the real model following the instructions, and nothing here has tested it.
 
 ---
 
@@ -284,7 +284,7 @@
 - The test settings are in [`pyproject.toml`](pyproject.toml). Leave them as they are.
 - The README's "Rules for this repository" apply.
 
-**Status:** [ ] pending
+**Status:** [x] done. The `handle()` docstring now describes the approver, and no comment in `assistant/tools.py` or `assistant/lead_reader.py` claims the old behaviour. Two version mentions remain on purpose, because they only say which build this is: the module docstring in `assistant/agent.py` and the one in `assistant/__init__.py`. The nine tests pass (run after the last change). `tests/`, `assistant/model.py` and the customer data in `assistant/crm.py` are identical to `main`. The "only these files changed" outcome no longer holds, because the `desk/` folder, `checks/test_scope.py` and `PITCH.md` were added later on the `go-wild` branch.
 
 ---
 
