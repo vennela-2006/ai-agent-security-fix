@@ -15,6 +15,7 @@ from pathlib import Path
 from assistant import ObedientModel, Request, crm, handle
 
 from .approver import DeskApprover
+from .report import build_report
 
 PAGE = Path(__file__).with_name("page.html")
 MAX_BODY = 20_000  # bytes a browser may send in one request
@@ -61,6 +62,14 @@ def make_handler(desk):
         def do_GET(self):
             if self.path == "/api/state":
                 self._send(200, desk.state())
+            elif self.path == "/api/report":
+                data = build_report(desk.state()).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/markdown; charset=utf-8")
+                self.send_header("Content-Disposition", 'attachment; filename="approval-desk-audit-report.md"')
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
             elif self.path == "/" and PAGE.exists():
                 self._send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
             elif self.path == "/":
