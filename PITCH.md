@@ -1,4 +1,4 @@
-y# Approval Desk
+# Approval Desk
 
 A manager's inbox for an AI sales assistant. The assistant works on its own until it reaches a risky action. Then it stops and asks a person.
 

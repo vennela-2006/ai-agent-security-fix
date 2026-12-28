@@ -35,6 +35,7 @@
   ul { margin:4px 0; padding-left:20px; }
   .note { font-size:12px; color:var(--mute); }
   .why { font-size:13px; margin:4px 0; padding:4px 8px; background:#edf5ff; border-radius:4px; }
+  a.button { display:inline-block; padding:7px 14px; border-radius:4px; background:var(--blue); color:#fff; text-decoration:none; }
 </style>
 </head>
 <body>
@@ -55,7 +56,8 @@
   </section>
 
   <section>
-    <h2>2. Your inbox <a class="tag" href="/api/report" download>Download audit report</a></h2>
+    <h2>2. Your inbox</h2>
+    <p><a class="button" href="/api/report" download>Download audit report</a></p>
     <div id="inbox"></div>
   </section>
 
